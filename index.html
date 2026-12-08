@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Brand Wolfs · QR Code Generator</title>
+<meta name="description" content="QR code generator by The Brand Wolfs. Paste a link and download your QR code as PNG, JPEG or PDF.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#000;--card:#111113;--text:#f5f2ec;--muted:#9a9aa0;--accent:#f5f2ec;--border:#26262b;--input:#09090b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:12px;padding:20px 24px;max-width:960px;margin:0 auto}
+.logo{height:110px;width:auto;border-radius:10px;display:block}
+.brand{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:15px;line-height:1.1}
+.brand span{display:block;color:var(--accent)}
+main{max-width:960px;margin:0 auto;padding:12px 24px 48px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.05;margin:16px 0 10px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);max-width:520px;margin:0 0 28px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
+input[type=text],input[type=url]{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--input);color:var(--text);font-size:16px}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}
+.row>div{flex:1;min-width:120px}
+input[type=color]{width:100%;height:46px;border:1px solid var(--border);border-radius:12px;background:var(--input);padding:4px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+button{margin-top:22px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--accent);color:#000;font-size:16px;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.out{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:320px}
+#qr{background:#fff;padding:16px;border-radius:14px;display:none}
+#qr img,#qr canvas{display:block;max-width:100%;height:auto}
+#hint{color:var(--muted);max-width:260px}
+#note{color:var(--muted);font-size:13px;margin-top:14px;display:none}
+#err{color:#e03131;font-size:14px;margin-top:10px;min-height:18px}
+.dlb{width:auto;margin:6px 4px 0;padding:11px 22px;font-size:14px}
+.logo{max-width:70vw;height:auto;max-height:110px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 24px 32px}
+</style>
+</head>
+<body>
+<header><img class="logo" src="data:image/jpeg;base64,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" alt="The Brand Wolfs logo"></header>
+<main>
+<h1>The Brand <em>Wolfs</em></h1>
+<p class="sub"><strong>QR Code Generator.</strong> Paste your link, pick your colours, and get a scannable code in seconds. Download it as PNG, JPEG or PDF.</p>
+<div class="grid">
+<div class="card">
+<label for="url">Your link</label>
+<input id="url" type="url" inputmode="url" placeholder="https://example.com" autocomplete="off">
+<div class="row">
+<div><label for="fg">QR colour</label><input id="fg" type="color" value="#000000"></div>
+<div><label for="bg">Background</label><input id="bg" type="color" value="#ffffff"></div>
+</div>
+<div class="row"><div><label for="size">Size: <span id="sv">256</span>px</label><input id="size" type="range" min="160" max="400" step="16" value="256"></div></div>
+<button id="go" type="button">Generate QR code</button>
+<div id="err"></div>
+</div>
+<div class="card out">
+<p id="hint">Your QR code will appear here.</p>
+<div id="qr"></div>
+<div id="note"><div style="margin-bottom:4px">Download as</div><button type="button" class="dlb" data-k="png">PNG</button><button type="button" class="dlb" data-k="jpeg">JPEG</button><button type="button" class="dlb" data-k="pdf">PDF</button></div>
+</div>
+</div>
+</main>
+<footer>© The Brand Wolfs</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+$('size').addEventListener('input',function(){$('sv').textContent=this.value});
+function gen(){
+  var v=$('url').value.trim();
+  $('err').textContent='';
+  if(!v){$('err').textContent='Please enter a link first.';return}
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(v)){v='https://'+v}
+  try{
+    lastUrl=v;var box=$('qr'),s=parseInt($('size').value,10);
+    box.innerHTML='';
+    new QRCode(box,{text:v,width:s,height:s,colorDark:$('fg').value,colorLight:$('bg').value,correctLevel:QRCode.CorrectLevel.H});
+    box.style.background=$('bg').value;
+    box.style.display='block';
+    $('hint').style.display='none';
+    $('note').style.display='block';
+  }catch(e){$('err').textContent='That link is too long to encode. Try a shorter one.'}
+}
+var lastUrl='';
+function bytes(u){var b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function exportCanvas(){
+  var src=$('qr').querySelector('canvas');if(!src)return null;
+  var N=1024,P=64,c=document.createElement('canvas');c.width=c.height=N+P*2;
+  var x=c.getContext('2d');x.fillStyle=$('bg').value;x.fillRect(0,0,c.width,c.height);
+  x.imageSmoothingEnabled=false;x.drawImage(src,P,P,N,N);return c;
+}
+function save(kind){
+  $('err').textContent='';
+  var c=exportCanvas();
+  if(!c){$('err').textContent='Generate a QR code first.';return}
+  var data,name='the-brand-wolfs-qr.'+(kind==='jpeg'?'jpg':kind);
+  try{
+    if(kind==='png'){data=bytes(c.toDataURL('image/png'))}
+    else if(kind==='jpeg'){data=bytes(c.toDataURL('image/jpeg',0.95))}
+    else{
+      var d=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+      d.setFont('helvetica','bold');d.setFontSize(24);d.text('The Brand Wolfs',105,32,{align:'center'});
+      d.addImage(c.toDataURL('image/jpeg',0.95),'JPEG',45,50,120,120);
+      d.setFont('helvetica','normal');d.setFontSize(11);
+      d.text(d.splitTextToSize(lastUrl,170),105,184,{align:'center'});
+      data=d.output('arraybuffer');
+    }
+  }catch(e){$('err').textContent='Could not create the file. Please try again.';return}
+  var mime={png:'image/png',jpeg:'image/jpeg',pdf:'application/pdf'}[kind];
+  var url=URL.createObjectURL(new Blob([data],{type:mime}));
+  var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},3000);
+}
+document.querySelectorAll('.dlb').forEach(function(b){b.addEventListener('click',function(){save(b.getAttribute('data-k'))})});
+$('go').addEventListener('click',gen);
+$('url').addEventListener('keydown',function(e){if(e.key==='Enter'){gen()}});
+</script>
+</body>
+</html>
